@@ -63,13 +63,23 @@ src/
 netlify/functions/   (vazio) — IA e e-mail entram nas Fases 2 e 3.
 ```
 
-## Deploy no Netlify (versão de teste)
+## Publicação no GitHub Pages (Fase 1)
 
-- Build command: `npm run build`
-- Publish directory: `dist`
-- Como o app usa rotas no navegador, o arquivo `public/_redirects` já manda todas as rotas para o `index.html`.
+O endereço é **https://ovando18.github.io/vistoria-imoveis/**.
 
-Lembrete: nesta fase os dados ficam **no aparelho de quem usa**, não no Netlify.
+A cada envio (push) para a branch `main`, o GitHub Actions roda os testes, gera o site e publica (arquivo `.github/workflows/pages.yml`). O andamento aparece na aba **Actions** do repositório.
+
+Ativação, feita uma vez só: em **Settings → Pages → Build and deployment → Source**, escolha **GitHub Actions**.
+
+Detalhes técnicos:
+- No Pages o app fica dentro da pasta `/vistoria-imoveis/`. A variável `BASE_PATH` avisa isso ao Vite durante o build. No computador ela não é usada.
+- O Pages não conhece as rotas do app (ex.: `/vistorias/123`). Por isso o workflow copia o `index.html` para `404.html`, e assim o próprio app abre a tela certa.
+
+Lembrete: nesta fase os dados ficam **no aparelho de quem usa**, não no GitHub.
+
+### Fases 2 e 3
+
+A IA e o e-mail precisam de um servidor que guarde as chaves em segredo, e o GitHub Pages só hospeda arquivos. Nessas fases o app passa para o **Netlify** (Functions). O arquivo `public/_redirects` já está pronto para isso.
 
 ## Segurança e privacidade
 
