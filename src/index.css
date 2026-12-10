@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --color-marca: #1e3a5f;
+  --color-marca-claro: #2d5a8e;
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+body { @apply text-slate-800 antialiased; }
+/* Espaço para a barra inferior e para a área segura do iPhone */
+.pb-seguro { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
